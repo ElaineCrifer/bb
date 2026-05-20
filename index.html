@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  
+  
+<meta name="theme-color" content="#08cfc5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+  <title>Elaine Bolsas</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+
+<style>
+`css
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#bff4ef;
+    font-family:'Poppins', sans-serif;
+    color:#222;
+}
+
+.topo{
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    position:sticky;
+    top:0;
+    z-index:999;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.topo h1{
+    font-family:'Playfair Display', serif;
+    color:#08b9b0;
+}
+
+.topo nav{
+    display:flex;
+    gap:30px;
+}
+
+.topo nav a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.topo nav a:hover{
+    color:#08b9b0;
+}
+
+.hero{
+    width:100%;
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:60px 8%;
+    gap:60px;
+}
+
+.hero-texto{
+    flex:1;
+}
+
+.hero-texto h2{
+    font-size:55px;
+    line-height:1.2;
+    margin-bottom:20px;
+    font-family:'Playfair Display', serif;
+}
+
+.hero-texto p{
+    font-size:18px;
+    margin-bottom:30px;
+}
+
+.hero-texto button{
+    padding:15px 35px;
+    border:none;
+    background:#08cfc5;
+    color:white;
+    border-radius:40px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero-texto button:hover{
+    transform:scale(1.05);
+    background:#05a89f;
+}
+
+.hero-imagem{
+    flex:1;
+}
+
+.hero-imagem img{
+    width:100%;
+    border-radius:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.promocao{
+    width:90%;
+    margin:auto;
+    background:linear-gradient(135deg,#00e0d3,#8e9eab);
+    padding:40px;
+    border-radius:30px;
+    text-align:center;
+    color:white;
+}
+
+.promocao h2{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.categorias{
+    padding:80px 8%;
+}
+
+.categorias h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:42px;
+    font-family:'Playfair Display', serif;
+}
+
+.cards-categorias{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.categoria-card{
+    background:white;
+    padding:20px;
+    border-radius:25px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.categoria-card:hover{
+    transform:translateY(-10px);
+}
+
+.categoria-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+.categoria-card h3{
+    margin-top:15px;
+}
+
+.produtos{
+    padding:80px 8%;
+}
+
+.produtos h2{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:50px;
+    font-family:'Playfair Display', serif;
+}
+
+.grid-produtos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.produto-card{
+    background:white;
+    border-radius:30px;
+    padding:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.produto-card:hover{
+    transform:translateY(-10px);
+}
+
+.produto-card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+.produto-card h3{
+    margin-top:20px;
+    font-size:28px;
+}
+
+.preco{
+    font-size:24px;
+    color:#00a79d;
+    margin:15px 0;
+    font-weight:bold;
+}
+
+.descricao{
+    margin-bottom:20px;
+}
+
+.quantidade{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.quantidade button{
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#08cfc5;
+    color:white;
+    font-size:20px;
+}
+
+.btn-comprar{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:20px;
+    background:#111;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-comprar:hover{
+    background:#08cfc5;
+}
+
+.cadastro{
+    padding:80px 8%;
+    display:flex;
+    justify-content:center;
+}
+
+.formulario{
+    background:white;
+    width:500px;
+    padding:50px;
+    border-radius:30px;
+}
+
+.formulario h2{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:40px;
+    font-family:'Playfair Display', serif;
+}
+
+.formulario form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.formulario input{
+    padding:15px;
+    border:none;
+    background:#f2f2f2;
+    border-radius:15px;
+    font-size:16px;
+}
+
+.formulario button{
+    padding:16px;
+    border:none;
+    border-radius:20px;
+    background:#08cfc5;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.pagamento{
+    padding:80px 8%;
+}
+
+.pagamento h2{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:40px;
+    font-family:'Playfair Display', serif;
+}
+
+.pagamento-box{
+    background:white;
+    max-width:500px;
+    margin:auto;
+    padding:40px;
+    border-radius:30px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.pagamento-box label{
+    font-size:18px;
+}
+
+footer{
+    padding:80px 8%;
+    background:#70efe8;
+    text-align:center;
+}
+
+footer h2{
+    font-size:48px;
+    margin-bottom:20px;
+    font-family:'Playfair Display', serif;
+}
+
+footer p{
+    margin-bottom:30px;
+    font-size:20px;
+}
+
+.redes{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+}
+
+.redes a{
+    text-decoration:none;
+    color:#111;
+    font-weight:bold;
+}
+
+.whatsapp{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:#25d366;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:35px;
+    text-decoration:none;
+    color:white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+@media(max-width:900px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-texto h2{
+        font-size:40px;
+    }
+
+    .topo{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .topo nav{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .hero-texto h2{
+        font-size:32px;
+    }
+
+    .promocao h2,
+    .categorias h2,
+    .produtos h2,
+    .formulario h2,
+    .pagamento h2{
+        font-size:30px;
+    }
+
+    .formulario{
+        width:100%;
+        padding:30px;
+    }
+
+}
+# script.js
+
+```javascript
+function aumentar(botao){
+
+    const span = botao.parentElement.querySelector('span');
+
+    let valor = parseInt(span.innerText);
+
+    valor++;
+
+    span.innerText = valor;
+}
+
+
+function diminuir(botao){
+
+    const span = botao.parentElement.querySelector('span');
+
+    let valor = parseInt(span.innerText);
+
+    if(valor > 1){
+        valor--;
+    }
+
+    span.innerText = valor;
+}
+
+
+function comprar(){
+
+    alert('Produto adicionado com sucesso!');
+}
+
+
+function rolarProdutos(){
+
+    const produtos = document.getElementById('produtos');
+
+    produtos.scrollIntoView({
+        behavior:'smooth'
+    });
+}
+```
+
+---
+</style>
+</head>
+<body>
+
+  <!-- MENU SUPERIOR -->
+  <header class="topo">
+    <h1>Elaine Bolsas</h1>
+
+    <nav>
+      <a href="#home">Início</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+
+    <div class="hero-texto">
+      <h2>Bolsas Elegantes Para Todos os Momentos</h2>
+
+      <p>
+        Descubra bolsas sofisticadas, modernas e perfeitas para seu estilo.
+      </p>
+
+      <button onclick="rolarProdutos()">
+        Comprar Agora
+      </button>
+    </div>
+
+    <div class="hero-imagem">
+      <img src="fotoapp/1.png" alt="bolsas">
+    </div>
+
+  </section>
+
+
+  <!-- PROMOÇÃO -->
+  <section class="promocao">
+    <h2>20% OFF na Primeira Compra</h2>
+    <p>Use o cupom: ELAINE20</p>
+  </section>
+
+
+  <!-- CATEGORIAS -->
+  <section class="categorias" id="categorias">
+
+    <h2>Categorias</h2>
+
+    <div class="cards-categorias">
+
+      <div class="categoria-card">
+        <img src="fotoapp/3.png" alt="Bolsas">
+        <h3>Bolsas</h3>
+      </div>
+
+      <div class="categoria-card">
+        <img src="fotoapp/2.png" alt="Mochilas">
+        <h3>Mochilas</h3>
+      </div>
+
+      <div class="categoria-card">
+        <img src="fotoapp/4.png" alt="Carteiras">
+        <h3>Carteiras</h3>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PRODUTOS -->
+  <section class="produtos" id="produtos">
+
+    <h2>Produtos em Destaque</h2>
+
+    <div class="grid-produtos">
+
+      <div class="produto-card">
+
+        <img src="fotoapp/5.png" alt="Bolsa Preta">
+
+        <h3>Bolsa Kar</h3>
+
+        <p class="preco">R$ 120,00</p>
+
+        <p class="descricao">
+          Bolsa elegante em couro ecológico.
+        </p>
+
+        <div class="quantidade">
+          <button onclick="diminuir(this)">-</button>
+          <span>1</span>
+          <button onclick="aumentar(this)">+</button>
+        </div>
+
+        <button class="btn-comprar" onclick="comprar()">
+          Comprar
+        </button>
+
+      </div>
+
+
+      <div class="produto-card">
+
+        <img src="fotoapp/6.png" alt="Bolsa Branca">
+
+        <h3>Bolsa Luxury</h3>
+
+        <p class="preco">R$ 160,00</p>
+
+        <p class="descricao">
+          Design sofisticado e moderno.
+        </p>
+
+        <div class="quantidade">
+          <button onclick="diminuir(this)">-</button>
+          <span>1</span>
+          <button onclick="aumentar(this)">+</button>
+        </div>
+
+        <button class="btn-comprar" onclick="comprar()">
+          Comprar
+        </button>
+
+      </div>
+
+
+      <div class="produto-card">
+
+        <img src="fotoapp/8.png" alt="Bolsa Verde">
+
+        <h3>Bolsa Premium</h3>
+
+        <p class="preco">R$ 189,00</p>
+
+        <p class="descricao">
+          Bolsa premium para qualquer ocasião.
+        </p>
+
+        <div class="quantidade">
+          <button onclick="diminuir(this)">-</button>
+          <span>1</span>
+          <button onclick="aumentar(this)">+</button>
+        </div>
+
+        <button class="btn-comprar" onclick="comprar()">
+          Comprar
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CADASTRO -->
+  <section class="cadastro">
+
+    <div class="formulario">
+
+      <h2>Inscreva-se</h2>
+
+      <form>
+
+        <input type="text" placeholder="Nome Completo">
+
+        <input type="text" placeholder="CPF">
+
+        <input type="email" placeholder="E-mail">
+
+        <input type="password" placeholder="Senha">
+
+        <button type="submit">
+          Criar Conta
+        </button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+
+  <!-- PAGAMENTO -->
+  <section class="pagamento">
+
+    <h2>Pagamento</h2>
+
+    <div class="pagamento-box">
+
+      <label>
+        <input type="radio" name="pagamento">
+        Cartão de Crédito
+      </label>
+
+      <label>
+        <input type="radio" name="pagamento">
+        Boleto
+      </label>
+
+      <label>
+        <input type="radio" name="pagamento">
+        Pix
+      </label>
+
+    </div>
+
+  </section>
+
+
+  <!-- RODAPÉ -->
+  <footer id="contato">
+
+    <h2>Elaine Bolsas</h2>
+
+    <p>
+      Obrigada pela visita ao meu aplicativo portfólio.
+    </p>
+
+    <div class="redes">
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">TikTok</a>
+    </div>
+
+  </footer>
+
+
+  <!-- BOTÃO WHATSAPP -->
+  <a class="whatsapp"
+     href="https://wa.me/5511999999999"
+     target="_blank">
+     💬
+  </a>
+
+
+  <script src="script.js">
+  
+  <script>
+  
+  # script.js
+
+```javascript
+function aumentar(botao){
+
+    const span = botao.parentElement.querySelector('span');
+
+    let valor = parseInt(span.innerText);
+
+    valor++;
+
+    span.innerText = valor;
+}
+
+
+function diminuir(botao){
+
+    const span = botao.parentElement.querySelector('span');
+
+    let valor = parseInt(span.innerText);
+
+    if(valor > 1){
+        valor--;
+    }
+
+    span.innerText = valor;
+}
+
+
+function comprar(){
+
+    alert('Produto adicionado com sucesso!');
+}
+
+
+function rolarProdutos(){
+
+    const produtos = document.getElementById('produtos');
+
+    produtos.scrollIntoView({
+        behavior:'smooth'
+    });
+}
+</script>
+</body>
+</html>
+
+
+ 
